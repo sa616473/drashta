@@ -1,11 +1,12 @@
 # run.py — collects steps, builds the chain, emits events
 
-import time, uuid
-from dataclasses import dataclass, field
-from typing import List, Optional
-from .hasher import hash_step
-from .emitter import Emitter
 import asyncio
+import time
+import uuid
+from dataclasses import dataclass
+from typing import Any, List, Optional
+
+from .hasher import hash_step
 
 @dataclass
 class Step:
@@ -31,12 +32,13 @@ class Step:
 
 
 class Run:
-    def __init__(self, agent: str, emitter: Emitter):
+    def __init__(self, agent: str, emitter: Any):
         self.id         = str(uuid.uuid4())[:12]
         self.agent      = agent
         self.emitter    = emitter
         self.steps: List[Step] = []
         self.started_at = time.time()
+        self.last_receipt: Optional[dict] = None
 
     def start_step(self, tool: str, inputs: dict) -> Step:
         prev_hash = self.steps[-1].hash if self.steps else None
@@ -62,5 +64,6 @@ class Run:
         """Seal the run — compute merkle root, emit all steps, return receipt."""
         from .receipt import build_receipt
         receipt = build_receipt(self)
+        self.last_receipt = receipt
         asyncio.create_task(self.emitter.flush(self))   # ← async, never blocks the agent
         return receipt

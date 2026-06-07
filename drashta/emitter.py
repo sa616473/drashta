@@ -28,7 +28,7 @@ class Emitter:
                     async with session.post(
                         self.endpoint,
                         json=payload,
-                        headers={"Authorization": f"Bearer {self.api_key}"},
+                        headers={"X-Drashta-Key": self.api_key},
                         timeout=aiohttp.ClientTimeout(total=5)
                     ) as resp:
                         if resp.status < 500:

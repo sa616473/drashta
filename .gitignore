@@ -8,3 +8,47 @@ __pycache__
 *.pyz
 *.pywz
 *.pyzz
+
+# Python packaging (setuptools / pip install -e)
+*.egg-info/
+build/
+dist/
+*.egg
+
+# Secrets & credentials — never commit
+.env
+.env.*
+!.env.example
+**/credentials.json
+**/client_secret*.json
+*.pem
+*.key
+*.p12
+*.pfx
+**/id_rsa
+**/id_rsa.pub
+**/id_ecdsa*
+.aws/
+
+*credentials*.csv
+*Credentials*.csv
+*accessKeys*.csv
+*AccessKeys*.csv
+*access_keys*.csv
+
+# Terraform / IaS sometimes vendors local overrides
+**/terraform.tfvars
+**/*.auto.tfvars
+.terraform/
+*.tfstate
+*.tfstate.*
+
+# Local receipt downloads
+infra/example/receipt.pdf
+
+# Dashboard (Vite)
+dashboard/node_modules/
+dashboard/dist/
+
+# Portal Lambda build artifacts
+infra/modules/aws/lambda/portal_build/
